@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/blogs/blog-detail.css' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="blog-container">
+    <div class="blog-details">
+        <h1>{{ blog.name }}</h1>
+        <h2>{{ blog.description }}</h2>
+        <p>Location: {{ blog.city }}, {{ blog.state }}</p>
+    </div>
+    <div class="blog-actions">
+        <a href="{% url 'blog-update' blog.id %}" class="btn warn">Edit</a>
+        <a href="{% url 'blog-delete' blog.id %}" class="btn danger">Delete</a>
+    </div>
+</section>
+{% endblock %}

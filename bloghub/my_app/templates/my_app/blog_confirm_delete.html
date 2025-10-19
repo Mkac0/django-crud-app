@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Delete {{ object.name }}?</h1>
+</div>
+
+<form action="" method="post" class="form">
+  {% csrf_token %}
+  <p>Are you sure you want to delete {{ object.name }}?</p>
+  <button type="submit" class="btn danger">Yes - Delete!</button>
+  <a href="{% url 'blog-detail' object.id %}" class="btn">Cancel</a>
+</form>
+{% endblock %}

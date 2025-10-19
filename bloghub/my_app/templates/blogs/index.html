@@ -1,0 +1,26 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link
+  rel="stylesheet"
+  href="{% static 'css/blogs/blog-index.css' %}"
+/>
+{% endblock %} {% block content %}
+
+<section class="page-header">
+    <h1>Blogs</h1>
+</section>
+
+<section class="card-container">
+    {% for blog in blogs %}
+    <div class="card">
+        <a href="{% url 'blog-detail' blog.id %}">
+            <div class="card-content">
+                <h2 class="card-title">{{ blog.name }}</h2>
+                <p><small>{{ blog.description }}</small></p>
+                <p><small>Location: {{ blog.city }}, {{ blog.state }}</small></p>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}
