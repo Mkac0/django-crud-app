@@ -1,0 +1,16 @@
+{% extends 'base.html' %} 
+{% load static %} 
+
+{% block content %}
+
+<div class="card">
+  <div class="card-bg"></div>
+  <div class="card-content">
+    <h2>{{ company.name }}</h2>
+    <p>{{ company.position }}</p>
+  </div>
+</div>
+<a href="{% url 'company-update' company.id %}" class="btn warn">Edit</a>
+<a href="{% url 'company-delete' company.id %}" class="btn danger">Delete</a>
+
+{% endblock %}
